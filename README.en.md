@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-excel-reconcile-hero-en-dark.webp">
-  <img src="docs/assets/dsh-excel-reconcile-hero-en-light.webp" width="100%" alt="dsh-excel-reconcile banner: on the right, an open two-page spread — the A-side AR ledger and the B-side statement aligned row by row on the contract key, the gutter giving each row one verdict (match / Δ 100.00 / only A / only B), and below it the sample's three findings (1 error · 2 warn) leading to markdown, resultJson and reconcile-diff.xlsx; the figures come from the samples/quickstart fixture">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-hero-en-light.webp" width="100%" alt="dsh-excel-reconcile banner: on the right, an open two-page spread — the A-side AR ledger and the B-side statement aligned row by row on the contract key, the gutter giving each row one verdict (match / Δ 100.00 / only A / only B), and below it the sample's three findings (1 error · 2 warn) leading to markdown, resultJson and reconcile-diff.xlsx; the figures come from the samples/quickstart fixture">
 </picture>
 
 # dsh-excel-reconcile
@@ -43,11 +43,11 @@ dsh plugin --profile <name> add dsh-excel-reconcile
 It reconciles; it does not adjudicate. A difference means the two sides disagree, not that either is wrong. Money is compared as integer minor units (BigInt), never floating point, so `12.3` and `12.30000000001` are the same amount at two decimal places; a key that appears twice is reported as `duplicate-key` and skipped whole rather than paired arbitrarily — pairing the first match hides the difference that matters. Pure ESM: no network requests, no model calls.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-excel-reconcile-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-excel-reconcile-flow-v5-light.svg" width="100%" alt="dsh-excel-reconcile structure: the A-side AR ledger and the B-side statement feed a key spine on the contract number (normaliseKey, join); matched rows enter the comparison band for a field-by-field verdict (customer / amount / due date, tolerance = abs + rel × max(|A|, |B|)), while unmatched keys become missing-in-a/b directly; findings[] is a fixed vocabulary of eight types that fans out to markdown, resultJson and the five-sheet reconcile-diff.xlsx">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-flow-v5-light.svg" width="100%" alt="dsh-excel-reconcile structure: the A-side AR ledger and the B-side statement feed a key spine on the contract number (normaliseKey, join); matched rows enter the comparison band for a field-by-field verdict (customer / amount / due date, tolerance = abs + rel × max(|A|, |B|)), while unmatched keys become missing-in-a/b directly; findings[] is a fixed vocabulary of eight types that fans out to markdown, resultJson and the five-sheet reconcile-diff.xlsx">
 </picture>
 
-![dsh-excel-reconcile: real terminal run](docs/assets/dsh-excel-reconcile-demo.gif)
+![dsh-excel-reconcile: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

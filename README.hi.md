@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-excel-reconcile-hero-en-dark.webp">
-  <img src="docs/assets/dsh-excel-reconcile-hero-en-light.webp" width="100%" alt="dsh-excel-reconcile बैनर: दाईं ओर दो पन्नों का खुला फैलाव — A पक्ष की प्राप्य बही और B पक्ष का विवरण पत्र अनुबंध कुंजी पर पंक्ति-दर-पंक्ति संरेखित, बीच की पट्टी में हर पंक्ति के लिए एक निर्णय (मेल / Δ 100.00 / केवल A / केवल B), और नीचे नमूने के तीन findings (1 error · 2 warn) जो markdown, resultJson और reconcile-diff.xlsx तक जाते हैं; आँकड़े samples/quickstart नमूने से">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-hero-en-light.webp" width="100%" alt="dsh-excel-reconcile बैनर: दाईं ओर दो पन्नों का खुला फैलाव — A पक्ष की प्राप्य बही और B पक्ष का विवरण पत्र अनुबंध कुंजी पर पंक्ति-दर-पंक्ति संरेखित, बीच की पट्टी में हर पंक्ति के लिए एक निर्णय (मेल / Δ 100.00 / केवल A / केवल B), और नीचे नमूने के तीन findings (1 error · 2 warn) जो markdown, resultJson और reconcile-diff.xlsx तक जाते हैं; आँकड़े samples/quickstart नमूने से">
 </picture>
 
 # dsh-excel-reconcile
@@ -41,11 +41,11 @@ dsh plugin --profile <name> add dsh-excel-reconcile
 यह मिलान करता है, फ़ैसला नहीं: अंतर का मतलब है कि दोनों पक्ष सहमत नहीं हैं, यह नहीं कि कोई एक ग़लत है। धनराशि पूर्णांक लघु इकाइयों (BigInt) में तुलना होती है, फ़्लोटिंग पॉइंट में कभी नहीं, इसलिए `12.3` और `12.30000000001` दो दशमलव स्थानों पर एक ही राशि हैं; दो बार आने वाली कुंजी `duplicate-key` के रूप में दर्ज होकर पूरी छोड़ दी जाती है, मनमाने ढंग से जोड़ी नहीं जाती — पहली मिलान जोड़ने से वही अंतर छिप जाता है जो मायने रखता है। शुद्ध ESM: कोई नेटवर्क अनुरोध नहीं, कोई मॉडल कॉल नहीं।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-excel-reconcile-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-excel-reconcile-flow-v5-light.svg" width="100%" alt="dsh-excel-reconcile संरचना: A पक्ष की प्राप्य बही और B पक्ष का विवरण पत्र अनुबंध संख्या की कुंजी-रीढ़ (normaliseKey, join) पर मिलते हैं; मेल खाती पंक्तियाँ तुलना पट्टी में हर फ़ील्ड का निर्णय पाती हैं (ग्राहक / राशि / देय तिथि, सहनशीलता = abs + rel × max(|A|, |B|)), और बिना जोड़ी वाली कुंजियाँ सीधे missing-in-a/b बनती हैं; findings[] आठ प्रकारों की निश्चित सूची है जो markdown, resultJson और पाँच शीट वाली reconcile-diff.xlsx में बँटती है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-flow-v5-light.svg" width="100%" alt="dsh-excel-reconcile संरचना: A पक्ष की प्राप्य बही और B पक्ष का विवरण पत्र अनुबंध संख्या की कुंजी-रीढ़ (normaliseKey, join) पर मिलते हैं; मेल खाती पंक्तियाँ तुलना पट्टी में हर फ़ील्ड का निर्णय पाती हैं (ग्राहक / राशि / देय तिथि, सहनशीलता = abs + rel × max(|A|, |B|)), और बिना जोड़ी वाली कुंजियाँ सीधे missing-in-a/b बनती हैं; findings[] आठ प्रकारों की निश्चित सूची है जो markdown, resultJson और पाँच शीट वाली reconcile-diff.xlsx में बँटती है">
 </picture>
 
-![dsh-excel-reconcile का असली टर्मिनल रन](docs/assets/dsh-excel-reconcile-demo.gif)
+![dsh-excel-reconcile का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

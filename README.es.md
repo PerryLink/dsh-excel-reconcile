@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-excel-reconcile-hero-en-dark.webp">
-  <img src="docs/assets/dsh-excel-reconcile-hero-en-light.webp" width="100%" alt="Banner de dsh-excel-reconcile: a la derecha, un pliego abierto de dos páginas — el libro mayor de cuentas por cobrar (A) y el estado de cuenta (B) alineados fila a fila por la clave de contrato, con un dictamen por fila en el margen (coincide / Δ 100.00 / solo A / solo B), y debajo las tres diferencias del ejemplo (1 error · 2 warn) que llevan a markdown, resultJson y reconcile-diff.xlsx; las cifras vienen del ejemplo de samples/quickstart">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-hero-en-light.webp" width="100%" alt="Banner de dsh-excel-reconcile: a la derecha, un pliego abierto de dos páginas — el libro mayor de cuentas por cobrar (A) y el estado de cuenta (B) alineados fila a fila por la clave de contrato, con un dictamen por fila en el margen (coincide / Δ 100.00 / solo A / solo B), y debajo las tres diferencias del ejemplo (1 error · 2 warn) que llevan a markdown, resultJson y reconcile-diff.xlsx; las cifras vienen del ejemplo de samples/quickstart">
 </picture>
 
 # dsh-excel-reconcile
@@ -41,11 +41,11 @@ dsh plugin --profile <name> add dsh-excel-reconcile
 Concilia, no dictamina: una diferencia significa que los dos lados no coinciden, no que uno esté mal. El dinero se compara en unidades menores enteras (BigInt), nunca en coma flotante, así que `12.3` y `12.30000000001` son el mismo importe con dos decimales; una clave que aparece dos veces se informa como `duplicate-key` y se omite entera en lugar de emparejarse arbitrariamente, porque emparejar la primera coincidencia oculta la diferencia que importa. ESM puro: sin peticiones de red ni llamadas al modelo.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-excel-reconcile-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-excel-reconcile-flow-v5-light.svg" width="100%" alt="Estructura de dsh-excel-reconcile: el libro mayor (A) y el estado de cuenta (B) entran en una columna vertebral de claves por número de contrato (normaliseKey, join); las filas emparejadas pasan a la banda de comparación para un dictamen campo a campo (cliente / importe / vencimiento, tolerancia = abs + rel × max(|A|, |B|)), y las claves sin pareja se registran directamente como missing-in-a/b; findings[] es un vocabulario fijo de ocho tipos que se reparte en markdown, resultJson y el libro reconcile-diff.xlsx de cinco hojas">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-flow-v5-light.svg" width="100%" alt="Estructura de dsh-excel-reconcile: el libro mayor (A) y el estado de cuenta (B) entran en una columna vertebral de claves por número de contrato (normaliseKey, join); las filas emparejadas pasan a la banda de comparación para un dictamen campo a campo (cliente / importe / vencimiento, tolerancia = abs + rel × max(|A|, |B|)), y las claves sin pareja se registran directamente como missing-in-a/b; findings[] es un vocabulario fijo de ocho tipos que se reparte en markdown, resultJson y el libro reconcile-diff.xlsx de cinco hojas">
 </picture>
 
-![dsh-excel-reconcile: ejecución real de terminal](docs/assets/dsh-excel-reconcile-demo.gif)
+![dsh-excel-reconcile: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 
