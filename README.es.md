@@ -11,7 +11,7 @@
 
 Un plugin de conciliación para DeepSeek Harness: une dos tablas por claves declaradas, compara campos declarados con tolerancias declaradas y produce un informe Markdown, un resultado JSON y un libro de diferencias; el dinero se compara en unidades menores enteras y una clave duplicada se omite entera en lugar de emparejarse de forma arbitraria.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

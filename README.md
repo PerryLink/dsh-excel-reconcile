@@ -7,13 +7,13 @@
 
 # dsh-excel-reconcile
 
-当前版本 `0.1.9`。
+当前版本 `0.1.10`。
 
 **把两份 Excel/CSV 按主键对齐，逐字段告诉你哪里不一致——只列差异，不替人裁决。**
 
 面向 DeepSeek Harness 的对账插件：按声明的主键连接两份表格，按声明的字段与容差逐项比较，输出 Markdown 报告、JSON 结果与差异工作簿；金额用整数最小单位比较，主键重复时整键跳过而不是随手配对。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-alpha.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
