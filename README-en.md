@@ -1,13 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-hero-en-light.webp" width="100%" alt="dsh-excel-reconcile banner: on the right, an open two-page spread — the A-side AR ledger and the B-side statement aligned row by row on the contract key, the gutter giving each row one verdict (match / Δ 100.00 / only A / only B), and below it the sample's three findings (1 error · 2 warn) leading to markdown, resultJson and reconcile-diff.xlsx; the figures come from the samples/quickstart fixture">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-tool-card-2026-12-13.png" width="100%" alt="dsh-excel-reconcile real tool-result card: the excel_reconcile call expanded in the DeepSeek Harness Web UI, showing its input arguments and output report">
 </picture>
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>excel_reconcile</code> tool result — the two sample-table paths plus the reconciliation config as input and the tool's genuine Markdown report as output. The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-excel-reconcile
 
-Current version `0.1.12`.
+Current version `0.1.13`.
 
 **Align two Excel/CSV tables on a key and get every field that disagrees — differences only, no verdict.**
 
@@ -86,7 +87,7 @@ It reconciles; it does not adjudicate. A difference means the two sides disagree
    rows: A=3 B=3, matched 2, only A=1, only B=1, duplicate keys=0
    ```
 
-   *Observed from `docs/assets/quickstart.log`; expected values in `samples/quickstart/expected/result.json`*
+   *Observed from `docs/assets/quickstart.log`; expected values in `samples/quickstart/expected/result.json`. The hero is now a **real tool-result card**, `docs/assets/dsh-excel-reconcile-tool-card-2026-12-13.png`, captured from the DSH v0.3.0-rc.1 Web UI with Playwright over a fixture session built from the tool's genuine output; the generated banners and demo images stay in `docs/assets/` for external deep links*
 
 **Uninstall**: `dsh plugin --profile <name> remove dsh-excel-reconcile` (or remove the row from the profile patch).
 

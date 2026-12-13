@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-hero-en-light.webp" width="100%" alt="dsh-excel-reconcile बैनर: दाईं ओर दो पन्नों का खुला फैलाव — A पक्ष की प्राप्य बही और B पक्ष का विवरण पत्र अनुबंध कुंजी पर पंक्ति-दर-पंक्ति संरेखित, बीच की पट्टी में हर पंक्ति के लिए एक निर्णय (मेल / Δ 100.00 / केवल A / केवल B), और नीचे नमूने के तीन findings (1 error · 2 warn) जो markdown, resultJson और reconcile-diff.xlsx तक जाते हैं; आँकड़े samples/quickstart नमूने से">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-tool-card-2026-12-13.png" width="100%" alt="dsh-excel-reconcile का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में excel_reconcile कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और आउटपुट रिपोर्ट के साथ">
 </picture>
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): Web UI में <code>excel_reconcile</code> टूल-परिणाम का वास्तविक रेंडर — इनपुट में दोनों नमूना तालिकाओं के पथ और मिलान कॉन्फ़िग, आउटपुट में टूल की वास्तविक Markdown रिपोर्ट। सत्र वास्तविक टूल आउटपुट से बना fixture है जिसे होस्ट ने पढ़कर रेंडर किया, कोई मॉकअप नहीं।</sub>
 
 # dsh-excel-reconcile
 

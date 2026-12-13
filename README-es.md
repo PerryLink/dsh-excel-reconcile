@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-hero-en-light.webp" width="100%" alt="Banner de dsh-excel-reconcile: a la derecha, un pliego abierto de dos páginas — el libro mayor de cuentas por cobrar (A) y el estado de cuenta (B) alineados fila a fila por la clave de contrato, con un dictamen por fila en el margen (coincide / Δ 100.00 / solo A / solo B), y debajo las tres diferencias del ejemplo (1 error · 2 warn) que llevan a markdown, resultJson y reconcile-diff.xlsx; las cifras vienen del ejemplo de samples/quickstart">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de la herramienta dsh-excel-reconcile: la llamada excel_reconcile desplegada en la Web UI de DeepSeek Harness, con sus argumentos de entrada y el informe de salida">
 </picture>
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): render de la Web UI del resultado de <code>excel_reconcile</code> —las rutas de las dos tablas de ejemplo y la configuración de conciliación como entrada, y el informe Markdown real de la herramienta como salida—. La sesión es un fixture construido con la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-excel-reconcile
 

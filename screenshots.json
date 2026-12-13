@@ -12,5 +12,39 @@
     "alt": "Animated dsh-excel-reconcile terminal session",
     "caption": "Illustrative mockup: The same `pnpm test` run — 25/25 tests passed — assembled line by line.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-excel-reconcile-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-excel-reconcile real tool-result card: the excel_reconcile call expanded in the DeepSeek Harness Web UI",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the excel_reconcile tool result from a fixture session built with the tool's real output (3 findings: 1 error, 2 warn; 2 matched, 1 only-A, 1 only-B). Not a mockup.",
+    "real": true,
+    "illustrative": false,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T12:05:00Z",
+    "viewport": "1440x900",
+    "session_id": "toolview-excel-reconcile-20261213",
+    "session_fixture_sha256": "766cdc01b02d32c65a42e193f445a3cba9a18197def5804970f36529f612e287",
+    "session_spec": "recorded under realCaptures[0].session_spec in capture.json",
+    "tool": "excel_reconcile",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node capture-real.mjs <token-url-file> toolview-excel-reconcile-20261213 excel_reconcile docs/assets/dsh-excel-reconcile-tool-card-2026-12-13.png capture-facts.json",
+    "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+    "selectors": {
+      "tool_card": "[data-tool=\"excel_reconcile\"]",
+      "card_state_ok": "[data-tool=\"excel_reconcile\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"excel_reconcile\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "locator([data-tool=\"excel_reconcile\"]) count == 1",
+      "card data-state == \"ok\"",
+      "card innerText contains \"excel_reconcile\"",
+      "card innerText contains \"# 对账结果\"",
+      "card output contains \"结果统计：错误 1 · 提示 2 · 参考 0 · 共 3 条\"",
+      "card output contains \"## 行数\""
+    ],
+    "image_sha256": "31a8ebe9866aaadebd67b94ec3112531aee9b5e921ab9077c1f380ecaa2213ee",
+    "image_bytes": 122954
   }
 ]

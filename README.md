@@ -1,13 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-hero-zh-light.webp" width="100%" alt="dsh-excel-reconcile 横幅：右侧是对开两页——A 侧应收台账与 B 侧对账单按合同号逐行对齐，中缝给每行一个判定（一致 / Δ 100.00 / 仅 A / 仅 B），下方把样例的 3 条 findings（1 error · 2 warn）接到 markdown、resultJson 与 reconcile-diff.xlsx；数字取自 samples/quickstart 样例">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-tool-card-2026-12-13.png" width="100%" alt="dsh-excel-reconcile 真实工具结果卡片：DeepSeek Harness Web UI 中 excel_reconcile 工具调用展开后的输入参数与输出对账报告">
 </picture>
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>excel_reconcile</code> 工具结果的真实渲染——输入为两份样例表格路径与对账配置，输出为工具真实返回的 Markdown 对账报告。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-excel-reconcile
 
-当前版本 `0.1.12`。
+当前版本 `0.1.13`。
 
 **把两份 Excel/CSV 按主键对齐，逐字段告诉你哪里不一致——只列差异，不替人裁决。**
 
@@ -86,7 +87,7 @@ dsh plugin --profile <name> add dsh-excel-reconcile
    rows: A=3 B=3, matched 2, only A=1, only B=1, duplicate keys=0
    ```
 
-   *Observed from `docs/assets/quickstart.log`；期望值见 `samples/quickstart/expected/result.json`*
+   *Observed from `docs/assets/quickstart.log`；期望值见 `samples/quickstart/expected/result.json`。hero 已换成真实工具结果截图 `docs/assets/dsh-excel-reconcile-tool-card-2026-12-13.png`（DSH v0.3.0-rc.1 Web UI + Playwright，会话由真实工具输出构造成 fixture），程序生成的旧横幅与演示图保留在 `docs/assets/` 供外链使用*
 
 **卸载**：`dsh plugin --profile <name> remove dsh-excel-reconcile`（或从 profile patch 删掉该行）。
 
