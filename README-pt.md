@@ -45,9 +45,9 @@ Concilia, não julga: uma diferença significa que os dois lados não coincidem,
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-excel-reconcile: o razão (A) e o extrato (B) entram numa espinha de chaves pelo número do contrato (normaliseKey, join); as linhas emparelhadas seguem para a faixa de comparação, com veredito campo a campo (cliente / valor / vencimento, tolerância = abs + rel × max(|A|, |B|)), e as chaves sem par viram missing-in-a/b; findings[] é um vocabulário fixo de oito tipos que se ramifica em markdown, resultJson e na pasta reconcile-diff.xlsx de cinco planilhas">
 </picture>
 
-![dsh-excel-reconcile: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-demo.gif)
+![dsh-excel-reconcile: mockup ilustrativo (saída real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-demo.gif)
 
-*Repetição animada de uma execução real registrada neste repositório.*
+*Mockup ilustrativo: quadros animados renderizados a partir da saída real do comando neste repositório (não é uma captura de tela).*
 
 ## Instalação em três passos
 

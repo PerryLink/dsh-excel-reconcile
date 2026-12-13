@@ -45,9 +45,9 @@ Concilia, no dictamina: una diferencia significa que los dos lados no coinciden,
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-flow-v5-light.svg" width="100%" alt="Estructura de dsh-excel-reconcile: el libro mayor (A) y el estado de cuenta (B) entran en una columna vertebral de claves por número de contrato (normaliseKey, join); las filas emparejadas pasan a la banda de comparación para un dictamen campo a campo (cliente / importe / vencimiento, tolerancia = abs + rel × max(|A|, |B|)), y las claves sin pareja se registran directamente como missing-in-a/b; findings[] es un vocabulario fijo de ocho tipos que se reparte en markdown, resultJson y el libro reconcile-diff.xlsx de cinco hojas">
 </picture>
 
-![dsh-excel-reconcile: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-demo.gif)
+![dsh-excel-reconcile: mockup ilustrativo (salida real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-demo.gif)
 
-*Repetición animada de una ejecución real registrada en este repositorio.*
+*Mockup ilustrativo: fotogramas animados renderizados a partir de la salida real del comando en este repositorio (no es una captura de pantalla).*
 
 ## Instalación en tres pasos
 

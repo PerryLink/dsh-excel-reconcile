@@ -7,7 +7,7 @@
 
 # dsh-excel-reconcile
 
-当前版本 `0.1.11`。
+当前版本 `0.1.12`。
 
 **把两份 Excel/CSV 按主键对齐，逐字段告诉你哪里不一致——只列差异，不替人裁决。**
 
@@ -38,9 +38,9 @@ dsh plugin --profile <name> add dsh-excel-reconcile
 
 ## 它是什么
 
-![dsh-excel-reconcile 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-demo.gif)
+![dsh-excel-reconcile 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-excel-reconcile/main/docs/assets/dsh-excel-reconcile-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-excel-reconcile` 把两份表格（`.xlsx` / `.xlsm` / `.csv` / `.docx` 表格）按配置的主键对齐，逐字段比较，输出三样东西：给人读的 Markdown 报告、给程序用的 JSON 结果、给经办人筛选的差异工作簿（5 张表）。每次调用只做一次对账：主键、比较字段、连接方式、容差都随请求的 YAML/JSON 配置传入，不随包发布固定规则。
 

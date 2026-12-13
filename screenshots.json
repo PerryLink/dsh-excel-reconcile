@@ -3,12 +3,14 @@
     "path": "docs/assets/dsh-excel-reconcile-hero.png",
     "kind": "hero",
     "alt": "dsh-excel-reconcile terminal output",
-    "caption": "Real `pnpm test` run: 25/25 tests passed (2 test files)."
+    "caption": "Illustrative mockup: rendered from `pnpm test` run: 25/25 tests passed (2 test files).",
+    "illustrative": true
   },
   {
     "path": "docs/assets/dsh-excel-reconcile-demo.gif",
     "kind": "demo",
     "alt": "Animated dsh-excel-reconcile terminal session",
-    "caption": "The same `pnpm test` run — 25/25 tests passed — assembled line by line."
+    "caption": "Illustrative mockup: The same `pnpm test` run — 25/25 tests passed — assembled line by line.",
+    "illustrative": true
   }
 ]
