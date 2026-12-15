@@ -102,6 +102,22 @@ describe('reconcile', () => {
     expect(amountDiffs[0]?.delta).toBe('-0.02')
   })
 
+  it('applies the relative tolerance as a fraction of the larger amount', () => {
+    const a = tableOf('应收', ACCOUNTS, [['HT-010', '甲公司', 100, '2026-10-01']]).table
+    const b = tableOf('对账单', LEDGER, [['HT-010', '甲公司', 102, '2026-10-01']]).table
+    const result = reconcile(
+      { 应收: a, 对账单: b },
+      {
+        a: { table: '应收', keys: ['合同号'] },
+        b: { table: '对账单', keys: ['合同号'] },
+        compare: [{ a: '金额', kind: 'number' as const, abs: 0, rel: 0.01 }],
+      },
+    )
+    const amountDiffs = result.findings.filter((f) => f.type === 'number-diff')
+    expect(amountDiffs).toHaveLength(1)
+    expect(amountDiffs[0]?.delta).toBe('-2.00')
+  })
+
   it('reports a row present on only one side, in both directions', () => {
     const { a, b } = sides()
     const result = reconcile({ 应收: a, 对账单: b }, CONFIG)
@@ -142,6 +158,18 @@ describe('reconcile', () => {
     const a = tableOf('应收', ACCOUNTS, [['', '合计', 2300, '']]).table
     const b = tableOf('对账单', LEDGER, [['', '合计', 2300, '']]).table
     const result = reconcile({ 应收: a, 对账单: b }, CONFIG)
+    expect(result.findings.some((f) => f.type === 'empty-key')).toBe(true)
+  })
+
+  it('flags a composite key whose every component is empty', () => {
+    const a = tableOf('应收', ACCOUNTS, [['', '', 2300, '']]).table
+    const b = tableOf('对账单', LEDGER, [['', '', 2300, '']]).table
+    const config = {
+      a: { table: '应收', keys: ['合同号', '客户', '到期日'] },
+      b: { table: '对账单', keys: ['合同号', '客户', '到期日'] },
+      compare: [{ a: '金额', kind: 'number' as const }],
+    }
+    const result = reconcile({ 应收: a, 对账单: b }, config)
     expect(result.findings.some((f) => f.type === 'empty-key')).toBe(true)
   })
 

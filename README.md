@@ -19,10 +19,10 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--0%20%3C0.4.0--0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.4.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-excel-reconcile?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-excel-reconcile)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-excel-reconcile/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-excel-reconcile/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#兼容性)
+[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.0.0-339933?style=flat-square&labelColor=2B3245)](#兼容性)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-excel-reconcile?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-excel-reconcile/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-excel-reconcile?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-excel-reconcile)
@@ -192,7 +192,7 @@ compare:
 <details>
 <summary>装了插件但工具没出现，或 `dsh plugin add` 拒绝安装？</summary>
 
-先确认 `main` 指向 `lib/index.mjs` 且 `pnpm run build` 真的产出了它；这个包发布的是构建产物 `lib/`。安装被拒通常是对等范围问题：`@deepseek-ai/dsh-tools` 的 peer 范围覆盖 `0.1.x` 与 `0.2.x`，宿主在范围外时需要显式豁免。工具调用报「对账配置无法解析」时，先看 YAML 缩进与 `a.table`/`b.table` 是否齐全。
+先确认 `main` 指向 `lib/index.mjs` 且 `pnpm run build` 真的产出了它；这个包发布的是构建产物 `lib/`。安装被拒通常是对等范围问题：`@deepseek-ai/dsh-tools` 的 peer 范围覆盖 `0.1.x`、`0.2.x` 与 `0.3.x`（`0.4` 被上界拒绝），宿主在范围外时需要显式豁免。工具调用报「对账配置无法解析」时，先看 YAML 缩进与 `a.table`/`b.table` 是否齐全。
 
 </details>
 
@@ -230,7 +230,7 @@ compare:
 
 | 维度 | 状态 |
 |---|---|
-| Harness | `engines.dsh` 为 `>=0.2.1-0 <0.3.0`；对 `@deepseek-ai/dsh-tools` 的 peer 范围为 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` |
+| Harness | `engines.dsh` 为 `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`；对 `@deepseek-ai/dsh-tools` 的 peer 范围为 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | 平台 | 任何 DSH 可运行处（纯 ESM；无原生代码、无网络、无模型调用） |
 | 输入 | `.xlsx` / `.xlsm` / `.csv` / `.docx` 表格 |

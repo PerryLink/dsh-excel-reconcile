@@ -17,10 +17,10 @@ DeepSeek Harness के लिए एक मिलान (reconcile) प्ल�
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--0%20%3C0.4.0--0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.4.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-excel-reconcile?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-excel-reconcile)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-excel-reconcile/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-excel-reconcile/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#संगतता)
+[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.0.0-339933?style=flat-square&labelColor=2B3245)](#संगतता)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-excel-reconcile?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-excel-reconcile/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-excel-reconcile?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-excel-reconcile)
@@ -190,7 +190,7 @@ compare:
 <details>
 <summary>टूल दिखता नहीं, या `dsh plugin add` पैकेज अस्वीकार करता है?</summary>
 
-पहले पुष्टि करें कि `main` `lib/index.mjs` पर जाता है और `pnpm run build` ने उसे सचमुच बनाया है; यह पैकेज बना हुआ `lib/` प्रकाशित करता है। इंस्टॉल अस्वीकृति आम तौर पर peer रेंज की समस्या है: `@deepseek-ai/dsh-tools` की peer रेंज `0.1.x` और `0.2.x` को कवर करती है, इसलिए उससे बाहर के होस्ट को स्पष्ट छूट चाहिए। कॉल कहे कि मिलान कॉन्फ़िगरेशन पार्स नहीं हो सकता, तो YAML का इंडेंटेशन और `a.table`/`b.table` की मौजूदगी जाँचें।
+पहले पुष्टि करें कि `main` `lib/index.mjs` पर जाता है और `pnpm run build` ने उसे सचमुच बनाया है; यह पैकेज बना हुआ `lib/` प्रकाशित करता है। इंस्टॉल अस्वीकृति आम तौर पर peer रेंज की समस्या है: `@deepseek-ai/dsh-tools` की peer रेंज `0.1.x`, `0.2.x` और `0.3.x` को कवर करती है (`0.4` ऊपरी सीमा से अस्वीकृत), इसलिए उससे बाहर के होस्ट को स्पष्ट छूट चाहिए। कॉल कहे कि मिलान कॉन्फ़िगरेशन पार्स नहीं हो सकता, तो YAML का इंडेंटेशन और `a.table`/`b.table` की मौजूदगी जाँचें।
 
 </details>
 
@@ -228,7 +228,7 @@ compare:
 
 | सतह | स्थिति |
 |---|---|
-| Harness | `engines.dsh` `>=0.2.1-0 <0.3.0` है; `@deepseek-ai/dsh-tools` की peer रेंज `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` है |
+| Harness | `engines.dsh` `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` है; `@deepseek-ai/dsh-tools` की peer रेंज `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` है |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | प्लेटफ़ॉर्म | जहाँ DSH चले (शुद्ध ESM; कोई नेटिव कोड नहीं, कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं) |
 | इनपुट | `.xlsx` / `.xlsm` / `.csv` / `.docx` तालिकाएँ |

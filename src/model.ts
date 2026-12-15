@@ -155,7 +155,11 @@ function tolerance(abs: number | undefined, rel: number | undefined, left: bigin
   const magnitude = left < 0n ? -left : left
   const other = right < 0n ? -right : right
   const max = magnitude > other ? magnitude : other
-  const relMinor = rel === undefined ? 0n : (max * parseMinor(rel.toFixed(Math.max(scale, 4)), 4)! * 10n ** BigInt(scale)) / 10n ** BigInt(Math.max(scale, 4))
+  const relScale = Math.max(scale, 4)
+  const relMinor =
+    rel === undefined
+      ? 0n
+      : (max * (parseMinor(rel.toFixed(relScale), relScale) ?? 0n)) / 10n ** BigInt(relScale)
   return absMinor + (relMinor < 0n ? -relMinor : relMinor)
 }
 
@@ -309,7 +313,7 @@ export function reconcile(tables: Record<string, TableJson>, config: ReconcileCo
   for (const key of keys) {
     const bucketA = indexA.get(key)
     const bucketB = indexB.get(key)
-    if (key === '|' || key === '') {
+    if (key.split('|').every((part) => part === '')) {
       findings.push({
         type: 'empty-key',
         severity: 'warn',
