@@ -8,13 +8,13 @@
 
 # dsh-excel-reconcile
 
-Current version `0.1.14`.
+Current version `0.1.15`.
 
 **Align two Excel/CSV tables on a key and get every field that disagrees — differences only, no verdict.**
 
 A reconciliation plugin for DeepSeek Harness: join two tables on declared keys, compare declared fields with declared tolerances, and emit a Markdown report, a JSON result, and a diff workbook; money is compared as integer minor units and a duplicated key is skipped whole instead of paired arbitrarily.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
