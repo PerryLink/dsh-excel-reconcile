@@ -8,7 +8,7 @@
 
 # dsh-excel-reconcile
 
-Current version `0.1.15`.
+Current version `0.1.16`.
 
 **Align two Excel/CSV tables on a key and get every field that disagrees — differences only, no verdict.**
 
