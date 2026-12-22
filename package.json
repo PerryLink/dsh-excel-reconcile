@@ -27,6 +27,7 @@
     "CHANGELOG.md",
     "SECURITY.md",
     "docs/assets/*",
+    "docs/*.md",
     "samples",
     "TROUBLESHOOTING.md",
     "screenshots.json"
