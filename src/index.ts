@@ -9,6 +9,8 @@ import type { Config as ConfigShape } from './config.ts'
 import { reconcile, ReconcileError, type ReconcileConfig } from './model.ts'
 import { buildWorkbook, renderMarkdown } from './report.ts'
 import { buildView } from './view.ts'
+import { registerPluginSkill } from './skill.ts'
+import { COMMAND_NAME, registerExcelReconcileCommand } from './command.ts'
 
 export const name = 'dsh-excel-reconcile'
 export const inject = ['tools']
@@ -16,6 +18,7 @@ export { Config }
 
 /** Tool id exposed to the model, and the row id in `cordis.patch.yml`. */
 export const TOOL_NAME = 'excel_reconcile'
+export { COMMAND_NAME }
 
 /**
  * Read one file into a named table.
@@ -47,6 +50,26 @@ async function readTable(path: string, name: string) {
  * @param config - validated configuration.
  */
 export function apply(ctx: Context, config: ConfigShape): () => void {
+  (ctx as { inject?: (deps: string[], cb: (skillCtx: { effect?: (fn: () => () => void, label?: string) => void }) => void) => void }).inject?.(['skills'], (skillCtx) => {
+    if (typeof skillCtx.effect === 'function') {
+      skillCtx.effect(() => {
+        const dispose = registerPluginSkill(skillCtx)
+        return () => dispose?.()
+      }, 'excel-reconcile.skill')
+    } else {
+      registerPluginSkill(skillCtx)
+    }
+  })
+  ;(ctx as { inject?: (deps: string[], cb: (cmdCtx: { effect?: (fn: () => () => void, label?: string) => void; commands?: any }) => void) => void }).inject?.(['commands'], (cmdCtx) => {
+    if (typeof cmdCtx.effect === 'function') {
+      cmdCtx.effect(() => {
+        const dispose = registerExcelReconcileCommand(cmdCtx)
+        return () => dispose?.()
+      }, 'excel-reconcile.command')
+    } else {
+      registerExcelReconcileCommand(cmdCtx)
+    }
+  })
   return ctx.tools.register(
     defineTool({
       name: TOOL_NAME,

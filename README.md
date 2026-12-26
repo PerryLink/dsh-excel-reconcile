@@ -20,6 +20,13 @@
 dsh plugin --profile <name> add dsh-excel-reconcile
 ```
 
+### 装完后第一句试试
+
+> 用自带样例对一次账，告诉我几处差异、分别是什么。
+
+*(自带样例路径：`samples/quickstart/input/ar-ledger-a.csv`，零准备直接可测)*
+
+
 2. 运行内置快速开始自检脚本：
 
 ```bash
@@ -27,6 +34,8 @@ node samples/quickstart/run.mjs --check
 ```
 
 3. 在 `cordis.patch.yml` 中按需配置默认精度与输出文件名，并调用 `excel_reconcile` 指定两张输入表、主键列及比对字段。
+
+**首跑对话示例**：*「用 `excel_reconcile` 按订单号主键比对 `table_a.xlsx` 和 `table_b.csv` 的金额与日期列（数值容差 0.01），输出差异明细并生成 5 页 Excel 差异工作簿。」*
 
 ## 核心能力
 

@@ -20,6 +20,13 @@ Offline two-table reconciliation plugin for DeepSeek Harness (DSH): ingests `.xl
 dsh plugin --profile <name> add dsh-excel-reconcile
 ```
 
+### Try this first after install
+
+> 用自带样例对一次账，告诉我几处差异、分别是什么。
+
+*(Bundled sample: `samples/quickstart/input/ar-ledger-a.csv`)*
+
+
 2. Run the bundled quickstart verification:
 
 ```bash
@@ -27,6 +34,8 @@ node samples/quickstart/run.mjs --check
 ```
 
 3. Optionally tune defaults in `cordis.patch.yml` and call `excel_reconcile` with your two source tables, primary key columns, and field comparison rules.
+
+**First-run chat prompt:** *"Run `excel_reconcile` to compare `table_a.xlsx` and `table_b.csv` on the order-ID key (amount tolerance 0.01) and export the 5-sheet diff workbook."*
 
 ## Core Capabilities
 
