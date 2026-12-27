@@ -37,6 +37,11 @@ node samples/quickstart/run.mjs --check
 
 **首跑对话示例**：*「用 `excel_reconcile` 按订单号主键比对 `table_a.xlsx` 和 `table_b.csv` 的金额与日期列（数值容差 0.01），输出差异明细并生成 5 页 Excel 差异工作簿。」*
 
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
+
 ## 核心能力
 
 - **多格式表格接入**：复用 `dsh-table-ingest` 读取 `.xlsx`、`.xlsm`、`.csv` 及 `.docx` 表格数据。
@@ -83,7 +88,7 @@ node samples/quickstart/run.mjs --check
 ## 兼容性
 
 <!-- automd:compat -->
-Node >=24.9.0 <25 | DSH >=0.4.0-alpha.1 <0.5.0-0 | License: Apache-2.0
+Node >=24.9.0 <25 | DSH >=0.4.0-rc.1 <0.5.0-0 | License: Apache-2.0
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

@@ -31,8 +31,8 @@ export { COMMAND_NAME }
  * @param name - the name the configuration refers to this side by.
  * @returns the parsed table, keyed by `name`.
  */
-async function readTable(path: string, name: string) {
-  const buffer = await readFile(path)
+async function readTable(path: string, name: string, signal?: AbortSignal) {
+  const buffer = await readFile(path, signal ? { signal } : undefined)
   const result = ingestToTable(buffer, path)
   if (!result.ok || result.table === undefined) {
     throw new ReconcileError(
@@ -50,7 +50,8 @@ async function readTable(path: string, name: string) {
  * @param config - validated configuration.
  */
 export function apply(ctx: Context, config: ConfigShape): () => void {
-  (ctx as { inject?: (deps: string[], cb: (skillCtx: { effect?: (fn: () => () => void, label?: string) => void }) => void) => void }).inject?.(['skills'], (skillCtx) => {
+  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
+  ;(ctx as { inject?: (deps: string[], cb: (skillCtx: { effect?: (fn: () => () => void, label?: string) => void }) => void) => void }).inject?.(['skills'], (skillCtx) => {
     if (typeof skillCtx.effect === 'function') {
       skillCtx.effect(() => {
         const dispose = registerPluginSkill(skillCtx)
@@ -123,11 +124,12 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
       timeoutMs: config.timeoutMs,
       isConcurrencySafe: () => true,
       async execute(args, exec) {
+        const signal = exec?.signal && fiberSignal ? AbortSignal.any([exec.signal, fiberSignal]) : (exec?.signal ?? fiberSignal)
         if (args.fileA === undefined || args.fileA.trim() === '') throw new ReconcileError('必须提供 fileA')
         if (args.fileB === undefined || args.fileB.trim() === '') throw new ReconcileError('必须提供 fileB')
         const pathA = resolve(args.fileA)
         const pathB = resolve(args.fileB)
-        exec.signal.throwIfAborted()
+        signal?.throwIfAborted()
 
         let parsed: unknown
         try {
@@ -142,10 +144,10 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
         }
 
         const [tableA, tableB] = await Promise.all([
-          readTable(pathA, reconcileConfig.a.table),
-          readTable(pathB, reconcileConfig.b.table),
+          readTable(pathA, reconcileConfig.a.table, signal),
+          readTable(pathB, reconcileConfig.b.table, signal),
         ])
-        exec.signal.throwIfAborted()
+        signal?.throwIfAborted()
 
         const result = reconcile({ ...tableA, ...tableB }, reconcileConfig)
         const markdown = renderMarkdown(result, reconcileConfig, { a: pathA, b: pathB })
@@ -156,7 +158,7 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
           : resolve(config.diffWorkbook)
         let workbookPath = ''
         try {
-          await writeFile(target, workbook)
+          await writeFile(target, workbook, signal ? { signal } : undefined)
           workbookPath = target
         } catch {
           // A read-only sandbox is expected; the bytes are still returned as base64.
