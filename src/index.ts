@@ -50,8 +50,11 @@ async function readTable(path: string, name: string, signal?: AbortSignal) {
  * @param config - validated configuration.
  */
 export function apply(ctx: Context, config: ConfigShape): () => void {
-  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
-  ;(ctx as { inject?: (deps: string[], cb: (skillCtx: { effect?: (fn: () => () => void, label?: string) => void }) => void) => void }).inject?.(['skills'], (skillCtx) => {
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+  const fiberSignal = fiber?.signal
+  if (fiber?.isDisposed || fiberSignal?.aborted) return () => {}
+  ;(ctx as { inject?: (deps: string[], cb: (skillCtx: { fiber?: { isDisposed?: boolean; signal?: AbortSignal }; effect?: (fn: () => () => void, label?: string) => void }) => void) => void }).inject?.(['skills'], (skillCtx) => {
+    if (skillCtx.fiber?.isDisposed || skillCtx.fiber?.signal?.aborted) return
     if (typeof skillCtx.effect === 'function') {
       skillCtx.effect(() => {
         const dispose = registerPluginSkill(skillCtx)
@@ -61,7 +64,8 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
       registerPluginSkill(skillCtx)
     }
   })
-  ;(ctx as { inject?: (deps: string[], cb: (cmdCtx: { effect?: (fn: () => () => void, label?: string) => void; commands?: any }) => void) => void }).inject?.(['commands'], (cmdCtx) => {
+  ;(ctx as { inject?: (deps: string[], cb: (cmdCtx: { fiber?: { isDisposed?: boolean; signal?: AbortSignal }; effect?: (fn: () => () => void, label?: string) => void; commands?: any }) => void) => void }).inject?.(['commands'], (cmdCtx) => {
+    if (cmdCtx.fiber?.isDisposed || cmdCtx.fiber?.signal?.aborted) return
     if (typeof cmdCtx.effect === 'function') {
       cmdCtx.effect(() => {
         const dispose = registerExcelReconcileCommand(cmdCtx)
@@ -122,50 +126,66 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
         render: (_args, value) => [{ type: 'text', text: (value as { markdown: string }).markdown }],
       },
       timeoutMs: config.timeoutMs,
-      isConcurrencySafe: () => true,
+      isConcurrencySafe: () => false,
       async execute(args, exec) {
-        const signal = exec?.signal && fiberSignal ? AbortSignal.any([exec.signal, fiberSignal]) : (exec?.signal ?? fiberSignal)
-        if (args.fileA === undefined || args.fileA.trim() === '') throw new ReconcileError('必须提供 fileA')
-        if (args.fileB === undefined || args.fileB.trim() === '') throw new ReconcileError('必须提供 fileB')
-        const pathA = resolve(args.fileA)
-        const pathB = resolve(args.fileB)
-        signal?.throwIfAborted()
-
-        let parsed: unknown
+        const scoped = exec?.signal && fiberSignal ? new AbortController() : undefined
+        const onFiberAbort = scoped ? () => scoped.abort(fiberSignal?.reason) : undefined
+        const onExecAbort = scoped ? () => scoped.abort(exec?.signal?.reason) : undefined
+        if (scoped && fiberSignal && exec?.signal && onFiberAbort && onExecAbort) {
+          if (fiberSignal.aborted) scoped.abort(fiberSignal.reason)
+          else if (exec.signal.aborted) scoped.abort(exec.signal.reason)
+          else {
+            fiberSignal.addEventListener('abort', onFiberAbort, { once: true })
+            exec.signal.addEventListener('abort', onExecAbort, { once: true })
+          }
+        }
+        const signal = scoped ? scoped.signal : (exec?.signal ?? fiberSignal)
         try {
-          if (args.config === undefined || args.config.trim() === '') throw new ReconcileError('必须提供 config')
-          parsed = parseYaml(args.config)
-        } catch (error) {
-          throw new ReconcileError(`对账配置无法解析：${error instanceof Error ? error.message : String(error)}`)
+          if (args.fileA === undefined || args.fileA.trim() === '') throw new ReconcileError('必须提供 fileA')
+          if (args.fileB === undefined || args.fileB.trim() === '') throw new ReconcileError('必须提供 fileB')
+          const pathA = resolve(args.fileA)
+          const pathB = resolve(args.fileB)
+          signal?.throwIfAborted()
+
+          let parsed: unknown
+          try {
+            if (args.config === undefined || args.config.trim() === '') throw new ReconcileError('必须提供 config')
+            parsed = parseYaml(args.config)
+          } catch (error) {
+            throw new ReconcileError(`对账配置无法解析：${error instanceof Error ? error.message : String(error)}`)
+          }
+          const reconcileConfig = parsed as ReconcileConfig
+          if (reconcileConfig?.a?.table === undefined || reconcileConfig?.b?.table === undefined) {
+            throw new ReconcileError('对账配置缺少 a.table 或 b.table')
+          }
+
+          const [tableA, tableB] = await Promise.all([
+            readTable(pathA, reconcileConfig.a.table, signal),
+            readTable(pathB, reconcileConfig.b.table, signal),
+          ])
+          signal?.throwIfAborted()
+
+          const result = reconcile({ ...tableA, ...tableB }, reconcileConfig)
+          const markdown = renderMarkdown(result, reconcileConfig, { a: pathA, b: pathB })
+          const workbook = buildWorkbook(result, reconcileConfig)
+
+          const target = args.outFile !== undefined && args.outFile.trim() !== ''
+            ? resolve(args.outFile)
+            : resolve(config.diffWorkbook)
+          let workbookPath = ''
+          try {
+            await writeFile(target, workbook, signal ? { signal } : undefined)
+            workbookPath = target
+          } catch {
+            // A read-only sandbox is expected; the bytes are still returned as base64.
+            workbookPath = ''
+          }
+
+          return buildView(result, markdown, workbook, `${pathA} ↔ ${pathB}`, name, workbookPath)
+        } finally {
+          if (onFiberAbort) fiberSignal?.removeEventListener('abort', onFiberAbort)
+          if (onExecAbort) exec?.signal?.removeEventListener('abort', onExecAbort)
         }
-        const reconcileConfig = parsed as ReconcileConfig
-        if (reconcileConfig?.a?.table === undefined || reconcileConfig?.b?.table === undefined) {
-          throw new ReconcileError('对账配置缺少 a.table 或 b.table')
-        }
-
-        const [tableA, tableB] = await Promise.all([
-          readTable(pathA, reconcileConfig.a.table, signal),
-          readTable(pathB, reconcileConfig.b.table, signal),
-        ])
-        signal?.throwIfAborted()
-
-        const result = reconcile({ ...tableA, ...tableB }, reconcileConfig)
-        const markdown = renderMarkdown(result, reconcileConfig, { a: pathA, b: pathB })
-        const workbook = buildWorkbook(result, reconcileConfig)
-
-        const target = args.outFile !== undefined && args.outFile.trim() !== ''
-          ? resolve(args.outFile)
-          : resolve(config.diffWorkbook)
-        let workbookPath = ''
-        try {
-          await writeFile(target, workbook, signal ? { signal } : undefined)
-          workbookPath = target
-        } catch {
-          // A read-only sandbox is expected; the bytes are still returned as base64.
-          workbookPath = ''
-        }
-
-        return buildView(result, markdown, workbook, `${pathA} ↔ ${pathB}`, name, workbookPath)
       },
     }),
   )
