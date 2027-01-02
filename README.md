@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-[English](README-en.md)
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 面向 DeepSeek Harness（DSH）的离线双表对账插件，基于 `dsh-table-ingest` 读取 `.xlsx` / `.xlsm` / `.csv` / `.docx` 表格，按声明主键与字段容差执行 BigInt 整数定标比对，输出 Markdown 报告、结构化 JSON 与 5 页差异工作簿。
 

@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Excel reconcile",
-    "description": "Align two Excel/CSV tables on a key and get every field that disagrees — differences only, no verdict."
+    "description": "Align two Excel/CSV tables on a key and get every field that disagrees — differences only, no verdict.",
+    "detail": "docs/MARKET-en.md"
   }
 }
